@@ -261,3 +261,20 @@ MIT. Consulta [LICENSE](LICENSE).
 - [Didactic guide (English)](docs/GUIA_DIDACTICA.en.md)
 - [Gida didaktikoa (euskera)](docs/GUIA_DIDACTICA.eu.md)
 - [Guía didáutica (asturianu)](docs/GUIA_DIDACTICA.ast.md)
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`dotnet/AlcobendasContactos.csproj`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/aytodon-contactos.cmd` / `windows/aytodon-contactos.ps1`, o el proyecto .NET: `dotnet/AlcobendasContactos.csproj` | `powershell -ExecutionPolicy Bypass -File windows\aytodon-contactos.ps1 --list` · `windows\aytodon-contactos.cmd` |
+| Android (APK) | `android/aytodon-contactos.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/aytodon-contactos.sh` | `bash termux/aytodon-contactos.sh --install` · `bash termux/aytodon-contactos.sh --list` · `bash termux/aytodon-contactos.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/aytodon-contactos · GitLab: https://gitlab.com/BENDER_5000/aytodon-contactos
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
